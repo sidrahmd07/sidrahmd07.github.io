@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidrah Mohamed — B.Tech CSE Student, Developer, Founder of Nexora</title>
+<meta name="description" content="Portfolio of Sidrah Mohamed: B.Tech CSE student at Lendi Institute of Engineering & Technology, web developer, student innovator, radio jockey and founder of Nexora.">
+<meta name="theme-color" content="#050507">
+<meta property="og:title" content="Sidrah Mohamed — Building ideas. Creating impact.">
+<meta property="og:description" content="Developer, innovator, RJ and founder of Nexora.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="portrait.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050507;--red:#ff1e44;--red2:#b0123f;--line:rgba(255,255,255,.12);--rl:rgba(255,30,68,.4);--glass:rgba(24,18,24,.55);--tx:#f2f2f4;--mut:#a4a1ab;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 1rem/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo,.num{font-family:"Bricolage Grotesque",Manrope,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.fog{position:fixed;left:-10%;right:-10%;bottom:-25%;height:75%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 40% 70%,rgba(176,18,63,.55),transparent 62%),radial-gradient(ellipse at 80% 90%,rgba(255,30,68,.28),transparent 60%);filter:blur(30px);animation:fg 14s ease-in-out infinite alternate}
+@keyframes fg{to{transform:translate(4%,-6%) scale(1.08)}}
+#cur{position:fixed;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;background:radial-gradient(circle,rgba(255,30,68,.15),transparent 65%);pointer-events:none;z-index:1;left:-999px;top:-999px}
+main,header,footer{position:relative;z-index:2}
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:#050507;display:grid;place-items:center;text-align:center;transition:opacity .9s,visibility .9s}
+#pre.out{opacity:0;visibility:hidden}
+#cnt{position:absolute;left:5vw;top:4vh;font:800 clamp(2.4rem,7vw,5rem)/1 "Bricolage Grotesque";color:#fff}
+#pre p{font:800 clamp(1.2rem,3.4vw,2.4rem)/1.25 "Bricolage Grotesque";opacity:0;transition:opacity .8s;padding:0 6vw}
+#pre.say p{opacity:1}#pre em{font-style:normal;color:var(--red);text-shadow:0 0 24px var(--red)}
+/* nav */
+nav{position:fixed;top:16px;left:50%;transform:translate(-50%,-170%);transition:transform 1s cubic-bezier(.2,.8,.2,1) .5s;z-index:50;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 24px;border:1px solid var(--line);border-radius:999px;background:rgba(20,15,20,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 40px rgba(255,30,68,.12),inset 0 0 0 1px rgba(255,255,255,.03);width:min(1080px,94vw)}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:.02em;margin-right:auto}.logo b{color:var(--red)}
+nav ul{display:flex;list-style:none;gap:4px}
+nav li a{display:block;padding:8px 16px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);transition:.25s;border-radius:999px}
+nav li a:hover,nav li a.on{color:#fff;text-shadow:0 0 14px var(--red)}
+.cta{padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,var(--red),var(--red2));font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 0 22px var(--rl);transition:.3s}
+.cta:hover{box-shadow:0 0 38px var(--red)}
+#burger{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:50%;width:40px;height:40px;cursor:pointer}
+section{padding:130px 5vw 20px;max-width:1260px;margin:auto}
+/* hero */
+#home{padding-top:100px}
+.panel{position:relative;min-height:min(86vh,720px);border-radius:34px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(135deg,#1b1d1d 0%,#0c0c0e 45%,#0a0507 100%);box-shadow:0 0 0 1px rgba(255,255,255,.04),0 30px 90px rgba(0,0,0,.7),0 0 80px rgba(255,30,68,.15);display:flex;align-items:center;opacity:0;transform:scale(1.06);filter:blur(12px);transition:opacity 1.4s,transform 1.8s cubic-bezier(.2,.8,.2,1),filter 1.4s}
+.shard{position:absolute;top:0;bottom:0;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.015) 60%);border-left:1px solid rgba(255,255,255,.22);backdrop-filter:blur(2px)}
+.s1{left:6%;width:34%;clip-path:polygon(0 0,100% 0,78% 100%,0 100%);border:0}
+.s2{left:30%;width:36%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,0) 70%)}
+.smoke{position:absolute;right:-6%;top:-10%;width:62%;height:120%;filter:url(#liq) blur(12px);mix-blend-mode:screen;transform:translate(calc(var(--mx,0)*-22px),calc(var(--my,0)*-14px));transition:transform .4s}
+.smoke i{position:absolute;border-radius:50%;background:radial-gradient(circle,#ff2a4d 0,#d4143c 38%,rgba(110,6,28,.55) 62%,transparent 74%);animation:sm 7s ease-in-out infinite alternate}
+.smoke i:nth-child(1){width:70%;height:70%;left:10%;top:12%}
+.smoke i:nth-child(2){width:50%;height:60%;left:40%;top:-5%;animation-delay:-3s;opacity:.8}
+.smoke i:nth-child(3){width:55%;height:50%;left:-10%;top:55%;animation-delay:-6s;opacity:.7}
+@keyframes sm{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-12%,8%) scale(1.25) rotate(40deg)}100%{transform:translate(10%,-10%) scale(.9) rotate(-30deg)}}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lines path{stroke:#fff;stroke-width:1.2;fill:none;filter:drop-shadow(0 0 6px #fff);opacity:.7}
+.pimg{position:absolute;right:2%;bottom:0;height:98%;aspect-ratio:3/4;max-width:54%;transform:translate(calc(var(--mx,0)*12px),calc(var(--my,0)*8px));transition:transform .4s}
+.pimg img{width:100%;height:100%;object-fit:cover;object-position:0% 40%;filter:grayscale(1) contrast(1.1) brightness(2.2) drop-shadow(0 0 14px rgba(255,30,68,.85));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%),radial-gradient(ellipse 62% 70% at 28% 58%,#000 55%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24%),radial-gradient(ellipse 62% 70% at 28% 58%,#000 55%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,30,68,.55),rgba(60,0,15,.2));mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%),radial-gradient(ellipse 62% 70% at 28% 58%,#000 55%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24%),radial-gradient(ellipse 62% 70% at 28% 58%,#000 55%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hc{position:relative;z-index:3;padding:60px clamp(24px,5vw,70px);max-width:700px}
+.role{color:var(--red);font-weight:800;font-size:.72rem;letter-spacing:.2em}
+h1{font-size:clamp(2.6rem,6.6vw,5.4rem);font-weight:800;margin:14px 0 10px;letter-spacing:-.02em;line-height:.95;background:linear-gradient(#fff,#b9b7bf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 22px rgba(255,255,255,.15))}
+.type{font-size:clamp(1rem,2vw,1.3rem);font-weight:700;min-height:1.8em}.type span{color:var(--red)}
+.type i{display:inline-block;width:2px;height:1.05em;background:var(--red);margin-left:3px;vertical-align:-.15em;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.head{font:800 clamp(1.1rem,2.3vw,1.6rem)/1.1 "Bricolage Grotesque";margin:22px 0 10px}.head em{font-style:normal;color:var(--red)}
+.lead{color:var(--mut);max-width:46ch;font-size:.95rem}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:14px 26px;border-radius:999px;font:800 .72rem Manrope;letter-spacing:.12em;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;transition:.3s;text-transform:uppercase;backdrop-filter:blur(8px)}
+.btn.p{background:linear-gradient(135deg,var(--red),var(--red2));border-color:var(--red);box-shadow:0 0 26px var(--rl)}
+.btn:hover{box-shadow:0 0 38px var(--red);transform:translateY(-2px)}
+/* titles */
+.th{text-align:center;margin-bottom:46px}
+.eb{color:var(--red);font-size:.68rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
+h2{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;text-transform:uppercase;margin:8px 0 12px;letter-spacing:-.01em;background:linear-gradient(#fff,#a9a7b0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(255,255,255,.12))}
+h2 b{-webkit-text-fill-color:var(--red);color:var(--red)}
+.th hr{width:54px;height:3px;border:0;border-radius:3px;background:var(--red);margin:0 auto 16px;box-shadow:0 0 14px var(--red)}
+.th p{color:var(--mut);max-width:58ch;margin:auto}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border:1px solid var(--line);border-radius:var(--r);background:var(--glass);backdrop-filter:blur(14px);overflow:hidden}
+.stats div{padding:34px 20px;text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.num{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;color:transparent;-webkit-text-stroke:1.5px #fff;text-shadow:0 0 24px rgba(255,30,68,.5)}
+.stats small{display:block;color:var(--red);font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+/* cards */
+.card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:28px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .35s,box-shadow .35s,border-color .35s}
+.card:hover{border-color:var(--rl);box-shadow:0 14px 50px rgba(255,30,68,.2)}
+.card h3{font-size:1.4rem;margin-bottom:8px}.card p{color:var(--mut);font-size:.94rem}
+.feat{border-color:var(--rl);box-shadow:0 0 40px rgba(255,30,68,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.tag{font-size:.72rem;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:#ddd;background:rgba(255,30,68,.08)}.tag.dim{color:var(--mut);border-style:dashed}
+.links{display:flex;gap:18px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.links a{color:var(--red)}.links a:hover{text-decoration:underline}.links .off{color:#6a6870}
+/* carousel */
+.pj{max-width:none;padding:0;height:290vh;position:relative}.sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:1260px;margin:auto;padding:84px 5vw 16px}.pj .th{margin-bottom:10px}.pj h2{font-size:clamp(2rem,5vw,3.4rem)}
+.stage{position:relative;height:min(56vh,480px);min-height:340px;perspective:1500px}
+.pc{position:absolute;left:50%;top:50%;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,width .7s,height .7s;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.pc{background:rgba(16,11,16,.9)}.pc.sm{padding:16px;cursor:default}.pc.sm h3{font-size:1.1rem}.pc.sm .gn{font-size:3.4rem;right:10px}.pc.sm p{font-size:.76rem;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pc.sm .tags{margin:8px 0}.pc.sm .links{font-size:.64rem}.pc.sm .eb{display:none}
+.pc .gn{position:absolute;right:18px;top:-6px;font:800 7.5rem/1 "Bricolage Grotesque";color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.2)}
+.pc.act{border-color:var(--rl);box-shadow:0 0 60px rgba(255,30,68,.28)}
+.pc h3{margin-top:auto;font-size:1.8rem}
+.cn{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:6px}
+.cn button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:#fff;cursor:pointer;font-size:1.1rem;transition:.3s}.cn button:hover{border-color:var(--red);box-shadow:0 0 20px var(--rl)}
+/* timeline */
+.tl{position:relative;margin-left:14px;border-left:1px solid var(--rl);padding-left:30px;display:grid;gap:20px;max-width:820px;margin-inline:auto}
+.tl .card::before{content:"";position:absolute;left:-37px;top:34px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 16px var(--red)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:22px}
+.gal div{aspect-ratio:1;border:1px dashed var(--line);border-radius:16px;display:grid;place-items:center;color:var(--mut);font-size:.78rem;text-align:center;padding:10px;background:rgba(255,255,255,.02)}
+/* skills */
+.legend{display:flex;justify-content:center;gap:24px;margin-bottom:26px;font-size:.82rem;color:var(--mut)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:7px;box-shadow:0 0 8px var(--red)}.legend i.l{background:transparent;border:1px solid #fbbf24;box-shadow:0 0 8px #fbbf24}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.sk{cursor:pointer;text-align:center;font:inherit;color:inherit;padding:22px 12px}
+.sk:hover{transform:translateY(-6px)}
+.sk .ic{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 12px;border-radius:14px;font:800 1.1rem "Bricolage Grotesque";background:linear-gradient(135deg,rgba(255,30,68,.35),rgba(255,255,255,.04));border:1px solid var(--rl)}
+.sk.learn .ic{background:linear-gradient(135deg,rgba(251,191,36,.28),rgba(255,255,255,.04));border-color:rgba(251,191,36,.5)}
+.sk strong{display:block;font-size:.95rem}.sk small{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:800}.sk.learn small{color:#fbbf24}
+.sk .more{max-height:0;overflow:hidden;color:var(--mut);font-size:.8rem;transition:max-height .35s}.sk.open .more{max-height:70px;margin-top:8px}
+/* contact */
+.cc{max-width:760px;margin:auto}
+.mailrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.35);margin-bottom:20px;font-size:.9rem}.mailrow span{color:var(--red);font-weight:800;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+form{display:grid;gap:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:.66rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+input,textarea{width:100%;background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:#fff;font:inherit;transition:.25s}
+input:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 20px rgba(255,30,68,.35)}
+textarea{min-height:140px;resize:vertical}form .btn{justify-self:center}
+.soc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:26px}
+.soc a{display:flex;justify-content:space-between;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--glass);transition:.3s;font-weight:700}
+.soc a:hover{border-color:var(--red);box-shadow:0 0 26px var(--rl);transform:translateY(-3px)}.soc span{color:var(--mut);font-size:.78rem;font-weight:400}
+footer{text-align:center;padding:80px 20px 40px;color:var(--mut);font-size:.82rem}
+.rv{opacity:0;transform:translateY(30px);filter:blur(6px);transition:opacity .9s,transform .9s,filter .9s}.rv.in{opacity:1;transform:none;filter:none}
+@media(max-width:860px){
+.split,.two{grid-template-columns:1fr}
+.panel{flex-direction:column;align-items:stretch}.pimg{position:relative;order:-1;height:340px;max-width:100%;margin:0 auto;aspect-ratio:1/1;right:0}.hc{padding:10px 24px 40px}
+.s1,.s2{opacity:.5}
+#burger{display:block}.cta{display:none}
+nav ul{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:rgba(10,8,12,.95);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:10px;display:none}nav ul.open{display:flex}
+.pj{height:auto}.sticky{position:static;height:auto;padding-top:130px}.stage{height:440px}.smoke{filter:blur(24px)}.stats div{padding:22px 6px}
+}
+h1,h2{position:relative}
+.gl::before,.gl::after{content:attr(data-t) ".";position:absolute;left:0;top:0;width:100%;background:none;mix-blend-mode:screen}
+h1.gl::before,h1.gl::after{content:attr(data-t)}
+.gl::before{color:#ff1e44;-webkit-text-fill-color:#ff1e44;animation:g1 .5s steps(2) infinite}
+.gl::after{color:#22d3ee;-webkit-text-fill-color:#22d3ee;opacity:.7;animation:g2 .5s steps(2) infinite}
+@keyframes g1{0%{clip-path:inset(10% 0 60% 0);transform:translate(-5px,0)}25%{clip-path:inset(50% 0 20% 0);transform:translate(4px,0)}50%{clip-path:inset(75% 0 5% 0);transform:translate(-3px,0)}75%{clip-path:inset(25% 0 45% 0);transform:translate(5px,0)}100%{clip-path:inset(0 0 80% 0);transform:translate(-4px,0)}}
+@keyframes g2{0%{clip-path:inset(60% 0 10% 0);transform:translate(5px,0)}25%{clip-path:inset(15% 0 55% 0);transform:translate(-4px,0)}50%{clip-path:inset(35% 0 40% 0);transform:translate(3px,0)}75%{clip-path:inset(80% 0 0 0);transform:translate(-5px,0)}100%{clip-path:inset(5% 0 75% 0);transform:translate(4px,0)}}
+.hc>*{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}
+body.go .hc>*{opacity:1;transform:none}body.go .panel{opacity:1;transform:none;filter:none}body.go nav{transform:translateX(-50%)}
+.s1{animation:dr1 10s ease-in-out infinite alternate}.s2{animation:dr2 13s ease-in-out infinite alternate}.lines{animation:dr2 9s ease-in-out infinite alternate}
+@keyframes dr1{to{transform:translateX(5%)}}@keyframes dr2{to{transform:translateX(-4%)}}
+.pimg img{animation:fl 6s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-10px) scale(1.02)}}
+.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.ph figure{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;cursor:zoom-in;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.ph figure.w{grid-column:span 2;aspect-ratio:16/9}.ph figure.t img{object-position:20% 40%}
+.gal2 img{width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .8s;filter:saturate(.9) contrast(1.05)}
+.ph figure:hover img{transform:scale(1.06);filter:saturate(1.1) contrast(1.08)}
+.ph figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(176,18,63,.45));pointer-events:none}
+.ph figure:hover{border-color:var(--red);box-shadow:0 0 36px var(--rl)}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.93);display:none;place-items:center;padding:4vw;cursor:zoom-out}#lb.on{display:grid}#lb img{max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 0 80px rgba(255,30,68,.35)}
+.nx{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:34px;align-items:center;max-width:980px;margin:auto}
+.nxl{width:100%;height:auto;border-radius:20px;box-shadow:0 0 60px rgba(255,160,40,.22),0 0 0 1px var(--line)}
+.pl{width:54px;height:54px;border-radius:12px;object-fit:cover;margin-bottom:14px;box-shadow:0 0 20px rgba(255,160,40,.3)}.pc.sm .pl{width:32px;height:32px;margin-bottom:6px}
+@media(max-width:860px){.ph figure.w{grid-column:span 1;aspect-ratio:4/3}.nx{grid-template-columns:1fr}.nxl{max-width:300px;margin:auto}}
+#projects{padding-top:96px}#projects .th{margin-bottom:14px}#projects h2{font-size:clamp(2rem,4.4vw,3rem);margin-bottom:6px}#projects .th hr{margin-bottom:10px}.vt{margin-bottom:12px!important}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:70;background:linear-gradient(90deg,var(--red2),var(--red));box-shadow:0 0 14px var(--red)}
+.mq{overflow:hidden;white-space:nowrap;margin:60px 0 0;border-block:1px solid var(--line);background:rgba(255,255,255,.02);padding:14px 0;position:relative;z-index:2}
+.mq div{display:inline-block;animation:mq 38s linear infinite;font:800 1.1rem "Bricolage Grotesque";letter-spacing:.2em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.4)}
+.mq span{color:var(--red);-webkit-text-stroke:0;margin:0 26px;font-size:.7rem;vertical-align:middle}@keyframes mq{to{transform:translateX(-50%)}}
+.ghs{display:flex;justify-content:center;align-items:center;gap:8px;font-size:.8rem;color:var(--mut);margin-top:6px}.ghs a{color:#fff;text-decoration:underline}
+.ghs i,.gm i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;display:inline-block;margin-right:6px}.ghs i.off{background:#6a6870;box-shadow:none}
+.vt{display:flex;justify-content:center;gap:6px;margin:0 auto 18px;padding:5px;width:max-content;border:1px solid var(--line);border-radius:999px;background:var(--glass)}
+.vt button{border:0;background:none;color:var(--mut);font:800 .7rem Manrope;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;border-radius:999px;cursor:pointer;transition:.3s}.vt button.on{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 0 18px var(--rl)}
+.pstage{position:relative;height:500px;perspective:1700px}
+.pcard{position:absolute;left:50%;top:0;width:min(460px,84vw);margin-left:calc(min(460px,84vw)/-2);padding:0;overflow:hidden;background:rgba(14,10,14,.95);cursor:pointer;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s,border-color .4s,box-shadow .4s}
+.pcard.act{border-color:var(--rl);box-shadow:0 0 70px rgba(255,30,68,.3)}
+.pimw{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.pimw::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 62%,rgba(14,10,14,.96))}
+.pim{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.1);filter:blur(12px);transition:opacity 1.6s ease,transform 2.4s cubic-bezier(.2,.8,.2,1),filter 1.6s ease}.pim.ld{opacity:1;transform:none;filter:none}
+.pnum{position:absolute;top:14px;left:16px;z-index:2;font:800 .8rem "Bricolage Grotesque";letter-spacing:.2em;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid var(--rl);backdrop-filter:blur(6px)}
+.pbody{padding:4px 22px 20px;position:relative;z-index:2}.pbody h3{font-size:1.6rem;margin-bottom:6px}.pbody p{font-size:.92rem;margin-bottom:2px}.pbody .tags{margin:12px 0 10px}
+.gm{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.72rem;color:var(--mut);margin-bottom:12px}.gm:empty{display:none}
+.pstage.grid{height:auto;perspective:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+.pstage.grid .pcard{position:relative;left:auto;margin:0;width:auto;transform:none!important;opacity:1!important;cursor:default}
+.pstage.grid .pcard:hover{border-color:var(--rl);box-shadow:0 14px 50px rgba(255,30,68,.22)}
+.sk .ic.im{background:#f2f2f4;border-color:transparent;color:#15151a;font-size:.95rem}.sk .ic img{width:34px;height:34px;display:block}
+.gal2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px auto 0;max-width:980px}.gal2.two{grid-template-columns:repeat(2,1fr);max-width:700px}
+.gal2 figure{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/11;max-height:230px;cursor:zoom-in;background:#000;transition:border-color .4s,box-shadow .4s}
+.gal2 img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.05);transition:transform .8s,filter .8s}
+.gal2 figure::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(10,4,8,.88));pointer-events:none}
+.gal2 figcaption{position:absolute;left:14px;bottom:10px;z-index:2;font:800 .64rem Manrope;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.gal2 figure:hover{border-color:var(--red);box-shadow:0 0 30px var(--rl)}.gal2 figure:hover img{transform:scale(1.06);filter:saturate(1.1)}
+@media(max-width:860px){.pstage{height:520px}.gal2,.gal2.two{grid-template-columns:1fr 1fr}.gal2 figure{max-height:170px}.pstage.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.gal2,.gal2.two{grid-template-columns:1fr}.gal2 figure{max-height:200px}}
+.fs{text-align:center;font-size:.88rem;min-height:1.4em}.fs.ok{color:#34d399}.fs.bad{color:#ff6b81}#sb:disabled{opacity:.6;cursor:wait}
+html,body{overflow-x:hidden;max-width:100%}#projects{overflow-x:clip}
+@media(max-width:560px){section{padding-left:4vw;padding-right:4vw}.th{margin-bottom:30px}.cc{padding:20px}.mailrow{font-size:.8rem}.stats div{padding:20px 4px}.num{font-size:1.9rem}.stats small{font-size:.58rem;letter-spacing:.1em}.pbody{padding:2px 18px 18px}.pbody h3{font-size:1.35rem}nav{padding-left:16px}.btns .btn{flex:1;text-align:center;padding:14px 10px}.panel{border-radius:26px}.hc{padding:6px 20px 34px}.role{font-size:.62rem;letter-spacing:.12em}}
+header{z-index:60!important}
+.hc{text-shadow:0 2px 14px rgba(0,0,0,.8)}.hc h1{text-shadow:none}.role{color:#ff4d6a}
+@media(max-width:700px){.pstage{height:450px}.smoke{opacity:.75}}
+</style>
+</head>
+<body>
+<noscript><style>.panel,.hc>*{opacity:1!important;transform:none!important;filter:none!important}nav{transform:translateX(-50%)!important}#pre{display:none}</style></noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liq" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="14s" values="0.008 0.012;0.015 0.006;0.008 0.012" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="150"/></filter></svg>
+<div id="pre" role="status"><div id="cnt">0</div><p id="ptag">BUILDING <em>IDEAS.</em><br>CREATING <em>IMPACT.</em></p></div>
+<div id="bar" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas><div class="fog" aria-hidden="true"></div><div id="cur" aria-hidden="true"></div>
+<header>
+<nav aria-label="Main">
+<a class="logo" href="#home">SIDRAH<b>.</b></a>
+<ul id="menu">
+<li><a href="#home">Home</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#journey">Journey</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
+</ul>
+<a class="cta" href="#contact">Let's talk</a>
+<button id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+</nav>
+</header>  
+<main>
+<section id="home">
+<div class="panel">
+<div class="shard s1"></div><div class="shard s2"></div>
+<div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="lines" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path d="M430 700 L700 0"/><path d="M560 700 L1000 120"/></svg>
+<div class="pimg"><img src="portrait.webp" alt="Portrait of Sidrah Mohamed" width="1080" height="1080" fetchpriority="high"></div>
+<div class="hc">
+<p class="role">B.TECH CSE STUDENT | DEVELOPER | INNOVATOR</p>
+<h1 data-t="SIDRAH MOHAMED">SIDRAH MOHAMED</h1>
+<div class="type" aria-live="polite"><span id="tw"></span><i></i></div>
+<p class="head">BUILDING IDEAS. <em>CREATING IMPACT.</em></p>
+<p class="lead">Exploring technology, developing solutions, participating in innovation, and building Nexora — my vision for the next generation of students.</p>
+<div class="btns"><a class="btn p" href="#projects">Explore my work</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+</div>
+<div class="stats rv">
+<div><span class="num" data-c="6">0</span><small>Projects</small></div>
+<div><span class="num" data-c="14">0</span><small>Technologies</small></div>
+<div><span class="num">10–15</span><small>Radio & stage shows</small></div>
+</div>
+</section>
+<div class="mq" aria-hidden="true"><div><span>●</span>COMPUTER SCIENCE STUDENT<span>●</span>WEB DEVELOPER<span>●</span>STUDENT INNOVATOR<span>●</span>RADIO JOCKEY<span>●</span>FOUNDER &amp; CEO — NEXORA<span>●</span>COMPUTER SCIENCE STUDENT<span>●</span>WEB DEVELOPER<span>●</span>STUDENT INNOVATOR<span>●</span>RADIO JOCKEY<span>●</span>FOUNDER &amp; CEO — NEXORA</div></div>
+<section id="projects"><div class="th"><p class="eb">Featured work</p><h2 class="ttl" data-t="Projects">Projects</h2><hr><p class="ghs" id="ghs"><i></i>Connecting to GitHub…</p></div>
+<div class="vt"><button class="on" data-v="3d">3D view</button><button data-v="grid">Grid view</button></div>
+<div class="pstage" id="pstage"></div>
+<div class="cn" id="cnbtn"><button id="pv" aria-label="Previous project">←</button><button id="nx" aria-label="Next project">→</button></div></section>
+<section id="about">
+<div class="th"><p class="eb">Who I am</p><h2 class="ttl" data-t="About me">About me</h2><hr></div>
+<div class="split">
+<div class="card rv"><h3>The student</h3><p>I'm pursuing a B.Tech in Computer Science & Engineering at Lendi Institute of Engineering & Technology. I learn by building: web development, Python, data libraries, AI/ML and cybersecurity are the areas I keep returning to.</p></div>
+<div class="card rv"><h3>The founder</h3><p>I'm the Founder & CEO of Nexora, a project built around the student experience. Alongside it I host as a radio jockey with RESO LENDI and take part in hackathons.</p></div>
+</div>
+</section>
+<section id="journey">
+<div class="th"><p class="eb">The path so far</p><h2 class="ttl" data-t="My journey">My journey</h2><hr><p>Milestones in order. Add dates in the script when you're ready.</p></div>
+<div class="tl" id="tl"></div>
+</section>
+<section id="hack">
+<div class="th"><p class="eb">Innovation</p><h2 class="ttl" data-t="Hackathons">Hackathons</h2><hr></div>
+<div class="grid">
+<div class="card rv feat"><h3>AP Mega Hackathon R3</h3><p>Took part in Round 3 of the AP Mega Hackathon, where TrustCart AI was built and presented.</p></div>
+<div class="card rv"><h3>TrustCart AI</h3><p>My hackathon project. See the Projects section for links.</p></div>
+<div class="card rv"><h3>What's next</h3><p>More hackathons and innovation challenges are planned. Details will be added as they're confirmed.</p></div>
+</div>
+<div class="gal2 two">
+<figure><img src="hack-1.webp" alt="Presenting a project at the podium during a hackathon" style="object-position:18% 38%" loading="lazy"><figcaption>Hackathon · On stage</figcaption></figure>
+<figure><img src="hack-2.webp" alt="Hackathon participants holding certificates" loading="lazy"><figcaption>Hackathon · Certificates</figcaption></figure>
+</div>
+</section>
+<section id="radio">
+<div class="th"><p class="eb">Behind the mic</p><h2 class="ttl" data-t="Radio & RJ">Radio & RJ</h2><hr><p>RESO LENDI: hosting, live shows and public speaking.</p></div>
+<div class="card rv">
+<h3>RESO LENDI</h3>
+<p>About 10–15 radio and stage shows. Hosting and public speaking sharpen how I explain technical ideas and present projects.</p>
+<div class="gal2">
+<figure><img src="radio-2.webp" alt="Radio studio session with students gathered around the mic" loading="lazy"><figcaption>RESO LENDI · Radio studio</figcaption></figure>
+<figure><img src="radio-1.webp" alt="Group of students and a host in the radio studio" loading="lazy"><figcaption>RESO LENDI · Radio studio</figcaption></figure>
+<figure><img src="radio-3.webp" alt="Three people recording a show in the radio studio" loading="lazy"><figcaption>RESO LENDI · Radio studio</figcaption></figure>
+</div>
+</div>
+</section>
+<section id="skills">
+<div class="th"><p class="eb">Languages & tools</p><h2 class="ttl" data-t="Tech stack">Tech stack</h2><hr></div>
+<div class="legend"><span><i></i>Used in projects</span><span><i class="l"></i>Currently learning</span></div>
+<div class="sg" id="sg"></div>
+</section>
+<section id="building">
+<div class="th"><p class="eb">In progress</p><h2 class="ttl" data-t="Building now">Building now</h2><hr></div>
+<div class="card feat rv nx"><img class="nxl" src="nexora-logo.webp" alt="Nexora logo: the next generation student ecosystem" width="640" height="640" loading="lazy"><div>
+<h3 style="font-size:2.2rem">Nexora</h3>
+<p style="margin:10px 0">My primary ongoing startup project: a student ecosystem built for the next generation of students. I'm developing it as Founder & CEO, from first idea to working product.</p>
+<div class="tags"><span class="tag">Student ecosystem</span><span class="tag">In development</span><span class="tag">Founder & CEO</span></div>
+</div></div>
+</section>
+<section id="contact">
+<div class="th"><p class="eb">Let's connect</p><h2 class="ttl" data-t="Contact">Contact</h2><hr><p>Have an idea, an opportunity, or a question? Send a message.</p></div>
+<div class="card cc rv">
+<div class="mailrow"><div><span>Email</span> <b id="mail">Add your email in the script</b></div></div>
+<form id="cf">
+<div class="two"><div><label for="n">Your name</label><input id="n" placeholder="Your name" required></div><div><label for="e">Your email</label><input id="e" type="email" placeholder="you@example.com" required></div></div>
+<div><label for="m">Message</label><textarea id="m" placeholder="Tell me about your idea or question…" required></textarea></div>
+<input type="text" name="botcheck" id="bc" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+<button class="btn p" type="submit" id="sb">Send message</button>
+<p id="fs" class="fs" role="status" aria-live="polite"></p>
+</form>
+</div>
+<div class="soc" id="soc"></div>
+</section>
+</main>
+<div id="lb" role="dialog" aria-label="Photo viewer"><img alt=""></div>
+<footer>© <span id="yr"></span> Sidrah Mohamed. Building ideas. Creating impact.</footer>
+<script>
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const CONFIG={email:"sid192007@gmail.com",emailjs:{service:"",template:"",key:""}, /* best option: see emailjs.com (fill these 3 values) */ formspree:"", formKey:"", /* optional: Formspree URL or Web3Forms key. Leave empty to use just your email (FormSubmit) */  /* free key from web3forms.com: enter your email there, they mail you the key */ links:{linkedin:"https://www.linkedin.com/in/sidrah-mohammed-352a04392/",github:"https://github.com/sidrahmd07"}};
+const GH="sidrahmd07"; // your GitHub username. Projects below auto-link to matching repos.
+// repo:"" -> auto-match by name. If your repo has a different name, put the exact repo name in repo:"..."
+const PROJECTS=[
+ {n:"Nexora",img:"nexora-logo.webp",d:"The next generation student ecosystem, currently in development.",k:["nexora"],x:["bus"],repo:"",gh:"",demo:"",t:["Student ecosystem","In development"]},
+ {n:"PhishLens",img:"phishlens.webp",d:"Email threat intelligence: detect, analyze and stay safe.",k:["phishlens"],repo:"",gh:"",demo:"",t:["Email security","Threat intelligence"]},
+ {n:"Nexora Bus",img:"nexora-bus.webp",d:"Smarter travel, a better tomorrow: book, track and travel.",k:["nexorabus"],repo:"",gh:"",demo:"",t:["Easy booking","Live tracking","Safe & reliable"]},
+ {n:"JanSetu AI",img:"jansetu.webp",d:"Connecting lives, bridging minds.",k:["jansetu","jensetu"],repo:"",gh:"",demo:"",t:["AI"]},
+ {n:"JalRakshak",img:"jalrakshak.webp",d:"A JalRakshak project. Details coming soon.",k:["jalrakshak"],repo:"",gh:"",demo:"",t:[]},
+ {n:"TrustCart AI",img:"trustcart.webp",d:"Built for AP Mega Hackathon R3.",k:["trustcart"],repo:"",gh:"",demo:"",t:["Hackathon project","AI"]}
+];
+const IC=s=>`https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${s}.svg`;
+const SKILLS=[["Python","Py",1,"python/python-original"],["HTML","HTML",1,"html5/html5-original"],["CSS","CSS",1,"css3/css3-original"],["JavaScript","JS",1,"javascript/javascript-original"],["SQL","SQL",1,""],["Flask","Fl",1,"flask/flask-original"],["Firebase","Fb",1,"firebase/firebase-plain"],["Git","Git",1,"git/git-original"],["GitHub","GH",1,"github/github-original"],["NumPy","Np",1,"numpy/numpy-original"],["Pandas","Pd",1,"pandas/pandas-original"],["Matplotlib","Mp",1,"matplotlib/matplotlib-original"],["AI/ML","AI",0,""],["Cybersecurity","Sec",0,""]];
+const JOURNEY=[
+ ["Academics","B.Tech CSE at Lendi Institute of Engineering & Technology."],
+ ["Coding","Started with Python and web basics, then moved into Flask, Firebase and data libraries."],
+ ["Projects","PhishLens, Nexora Bus, JanSetu AI, JalRakshak and more."],
+ ["Hackathons","AP Mega Hackathon R3 and TrustCart AI."],
+ ["RESO LENDI","Radio jockey and stage host across 10–15 shows."],
+ ["Nexora","Building a student ecosystem as Founder & CEO."]
+];
+/* =================================== */
+const $=s=>document.querySelector(s),mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;e.innerHTML=h||"";return e};
+const still=false;
+/* preloader */
+const CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&";
+function scrEl(el,cb){const tn=[],wk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(wk.nextNode())tn.push(wk.currentNode);const org=tn.map(n=>n.nodeValue),tot=org.reduce((a,t)=>a+t.length,0);let i=0;const iv=setInterval(()=>{let k=0;tn.forEach((n,j)=>n.nodeValue=org[j].split("").map(c=>k++<i||c==" "||c=="."?c:CH[Math.random()*CH.length|0]).join(""));i+=tot/20;if(i>tot){clearInterval(iv);tn.forEach((n,j)=>n.nodeValue=org[j]);cb&&cb()}},40)}
+function glt(el,ms){el.classList.add("gl");setTimeout(()=>el.classList.remove("gl"),ms)}
+[...document.querySelector(".hc").children].forEach((e,i)=>e.style.transitionDelay=(.7+i*.14)+"s");
+(function(){let v=0;const c=$("#cnt"),p=$("#pre");const iv=setInterval(()=>{v=Math.min(100,v+2);c.textContent=v<100?String(v).padStart(2,"0").replace(/\d/g,d=>Math.random()<.3?"0123456789"[Math.random()*10|0]:d):"100";if(v>=100){clearInterval(iv);p.classList.add("say");scrEl($("#ptag"),()=>setTimeout(()=>{p.classList.add("out");start()},900))}},30)})();
+setTimeout(()=>start(),7000);
+const lb=$("#lb");document.querySelectorAll(".gal2 img").forEach(i=>i.onclick=()=>{lb.firstElementChild.src=i.src;lb.classList.add("on")});lb.onclick=()=>lb.classList.remove("on");addEventListener("keydown",e=>{if(e.key=="Escape")lb.classList.remove("on")});
+const pn=$(".panel");addEventListener("pointermove",e=>{const r=pn.getBoundingClientRect();pn.style.setProperty("--mx",((e.clientX-r.left)/r.width-.5)*2);pn.style.setProperty("--my",((e.clientY-r.top)/r.height-.5)*2)},{passive:true});
+let started=0;function start(){if(started)return;started=1;document.body.classList.add('go');glt($('h1'),1100);setInterval(()=>glt($('h1'),550),5200);document.querySelectorAll(".rv").forEach(e=>io.observe(e));document.querySelectorAll(".ttl").forEach(e=>io2.observe(e));
+ document.querySelectorAll("[data-c]").forEach(e=>io3.observe(e))}
+/* content */
+const lnk=(u,l)=>u?`<a href="${u}" target="_blank" rel="noopener">${l}</a>`:`<span class="off" title="Not available yet">${l} · soon</span>`;
+const GHU="https://github.com/"+GH;
+const dl=(u,l,t)=>u?`<a href="${u}" target="_blank" rel="noopener"${t?` title="${t}"`:""}>${l}</a>`:`<span class="off" title="Not available yet">${l} · soon</span>`;
+const links=p=>dl(p.gh||GHU+"?tab=repositories","GitHub",p.gh?"":"Opens my GitHub profile")+dl(p.demo,"Live demo");
+const cards=PROJECTS.map((p,i)=>{const c=mk("article","card pcard",`<div class="pimw"><img class="pim" src="${p.img}" alt="${p.n} project artwork" width="1200" height="750" loading="lazy"><span class="pnum">0${i+1}</span></div><div class="pbody"><h3>${p.n}</h3><p>${p.d}</p><div class="tags">${p.t.map(x=>`<span class="tag">${x}</span>`).join("")}</div><div class="gm"></div><div class="links">${links(p)}</div></div>`);$("#pstage").append(c);return c});
+let cur=0,N=cards.length,ent=0,hov=0,grid=0;const pst=$("#pstage");
+function lay(){if(grid)return;cards.forEach((c,i)=>{let d=i-cur;if(d>N/2)d-=N;if(d<-N/2)d+=N;const a=Math.abs(d),w=c.offsetWidth;c.style.transform=`translateX(${d*w*(innerWidth<700?.58:.74)}px) translateZ(${ent?-a*190:-1200}px) rotateY(${-d*26}deg) scale(${1-a*.05})`;c.style.opacity=ent?(a>2?0:(innerWidth<700&&a>1)?0:1-a*(innerWidth<700?.6:.34)):0;c.style.zIndex=10-a;c.style.pointerEvents=a>2?"none":"auto";c.classList.toggle("act",d==0)})}
+function fade(){cards.forEach((c,i)=>setTimeout(()=>c.querySelector(".pim").classList.add("ld"),i*180))}
+cards.forEach((c,i)=>c.onclick=()=>{if(!grid){cur=i;lay()}});
+const go=n=>{cur=(cur+n+N)%N;lay()};$("#pv").onclick=()=>go(-1);$("#nx").onclick=()=>go(1);
+pst.onmouseenter=()=>hov=1;pst.onmouseleave=()=>hov=0;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!ent){ent=1;lay();fade()}},{threshold:.15}).observe(pst);
+addEventListener("resize",lay);setInterval(()=>{if(!hov&&ent&&!grid)go(1)},4200);lay();
+document.querySelectorAll(".vt button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".vt button").forEach(x=>x.classList.toggle("on",x==b));grid=b.dataset.v=="grid";pst.classList.toggle("grid",grid);$("#cnbtn").style.display=grid?"none":"flex";if(grid){cards.forEach(c=>{c.style.transform=c.style.opacity=c.style.zIndex="";c.classList.remove("act")});fade()}else lay()});
+let sx=0;pst.addEventListener("pointerdown",e=>sx=e.clientX);pst.addEventListener("pointerup",e=>{const d=e.clientX-sx;if(!grid&&Math.abs(d)>50)go(d<0?1:-1)});
+/* live GitHub connection: matches your public repos to the projects above */
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,"");
+(async function(){let repos;try{const c=JSON.parse(sessionStorage.getItem("ghr")||"null");if(c&&Date.now()-c.t<18e5)repos=c.r}catch(e){}
+ if(!repos){try{const r=await fetch(`https://api.github.com/users/${GH}/repos?per_page=100&sort=pushed`);if(!r.ok)throw 0;repos=await r.json();try{sessionStorage.setItem("ghr",JSON.stringify({t:Date.now(),r:repos}))}catch(e){}}catch(e){$("#ghs").innerHTML=`<i class="off"></i>Live GitHub data unavailable · <a href="${GHU}" target="_blank" rel="noopener">view my profile</a>`;return}}
+ const own=repos.filter(r=>!r.fork);$("#ghs").innerHTML=`<i></i>Connected to <a href="${GHU}" target="_blank" rel="noopener">github.com/${GH}</a> · ${own.length} public repositories`;
+ PROJECTS.forEach((p,i)=>{const r=p.repo?repos.find(x=>x.name.toLowerCase()==p.repo.toLowerCase()):own.find(x=>{const n=norm(x.name);return(p.k||[]).some(k=>n.includes(k))&&!(p.x||[]).some(k=>n.includes(k))});if(!r)return;
+const b=cards[i].querySelector(".pbody");if(r.description)b.querySelector("p").textContent=r.description;
+  [r.language,...(r.topics||[]).slice(0,3)].filter(Boolean).filter(x=>!p.t.includes(x)).forEach(x=>b.querySelector(".tags").append(mk("span","tag",x)));
+  b.querySelector(".gm").innerHTML=`<span><i></i>Live from GitHub</span>${r.language?`<span>${r.language}</span>`:""}<span>★ ${r.stargazers_count}</span><span>Updated ${new Date(r.pushed_at).toLocaleDateString("en",{month:"short",year:"numeric"})}</span>`;
+  b.querySelector(".links").innerHTML=links({gh:p.gh||r.html_url,demo:p.demo||(/^https?:/.test(r.homepage||"")?r.homepage:"")})})})();
+addEventListener("scroll",()=>{$("#bar").style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+"%"},{passive:true});
+JOURNEY.forEach(j=>$("#tl").append(mk("div","card rv",`<h3>${j[0]}</h3><p>${j[1]}</p>`)));
+SKILLS.forEach(s=>{const b=mk("button","card sk rv"+(s[2]?"":" learn"),`<div class="ic${s[3]?" im":""}">${s[3]?`<img src="${IC(s[3])}" alt="${s[1]}" width="34" height="34" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))">`:s[1]}</div><strong>${s[0]}</strong><small>${s[2]?"Used":"Learning"}</small><div class="more">${s[2]?"Used in my projects.":"Currently learning and exploring."}</div>`);b.onclick=()=>b.classList.toggle("open");$("#sg").append(b)});
+[["LinkedIn","linkedin"],["GitHub","github"]].forEach(([l,k])=>{const u=k=="mail"?(CONFIG.email?"mailto:"+CONFIG.email:""):CONFIG.links[k];const a=mk("a","rv",`${l}<span>${u?"Open":"Add link"}</span>`);a.href=u||"#contact";if(u&&k!="mail"){a.target="_blank";a.rel="noopener"}$("#soc").append(a)});
+if(CONFIG.email)$("#mail").textContent=CONFIG.email;
+$("#cf").onsubmit=async e=>{e.preventDefault();const fs=$("#fs"),sb=$("#sb"),say=(t,ok)=>{fs.textContent=t;fs.className="fs "+(ok?"ok":"bad")};
+ if($("#bc").value)return;
+ const d={name:$("#n").value.trim(),email:$("#e").value.trim(),message:$("#m").value.trim()},sub="New portfolio message from "+d.name;
+ let url,body;
+ if(CONFIG.emailjs&&CONFIG.emailjs.key){url="https://api.emailjs.com/api/v1.0/email/send";body={service_id:CONFIG.emailjs.service,template_id:CONFIG.emailjs.template,user_id:CONFIG.emailjs.key,template_params:{name:d.name,email:d.email,message:d.message,title:"Portfolio message from "+d.name,time:new Date().toLocaleString(),from_name:d.name,from_email:d.email,reply_to:d.email,subject:sub}}}
+ else if(CONFIG.formspree){url=CONFIG.formspree;body={name:d.name,email:d.email,message:d.message,_subject:sub}}
+ else if(CONFIG.formKey){url="https://api.web3forms.com/submit";body={access_key:CONFIG.formKey,subject:sub,name:d.name,email:d.email,message:d.message,replyto:d.email}}
+ else if(CONFIG.email){url="https://formsubmit.co/ajax/"+encodeURIComponent(CONFIG.email);body={name:d.name,email:d.email,message:d.message,_subject:sub,_replyto:d.email,_captcha:"false",_template:"table"}}
+ else{say("Add your email in CONFIG (top of the script) to turn the form on.",0);return}
+ sb.disabled=true;sb.textContent="Sending…";say("");
+ try{const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+  const ok=r.ok&&j.success!==false&&j.success!=="false";
+  console.log("form response",j);if(ok){const m=(j.message||"");say(/activ|confirm/i.test(m)?"Almost done: "+m:"Message sent. Thank you, I will reply soon.",1);$("#cf").reset()}else throw new Error(j.message||j.error||"failed")}
+ catch(err){say("Could not send right now"+(err.message&&err.message!="failed"?" ("+err.message+")":"")+". Please try again"+(CONFIG.email?" or email me at "+CONFIG.email:"")+".",0)}
+ sb.disabled=false;sb.textContent="Send message"};
+$("#yr").textContent=new Date().getFullYear();
+/* nav */
+const mn=$("#menu"),bg=$("#burger");bg.onclick=()=>{const o=mn.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+mn.onclick=e=>{if(e.target.tagName=="A")mn.classList.remove("open")};
+const secs=[...document.querySelectorAll("section")],ls=[...mn.querySelectorAll("a")];
+addEventListener("scroll",()=>{let id="home";secs.forEach(s=>{if(scrollY>=s.offsetTop-220)id=s.id});ls.forEach(a=>a.classList.toggle("on",a.hash=="#"+id))},{passive:true});
+/* reveal, scramble, count */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});
+const io2=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io2.unobserve(x.target);const el=x.target,t=el.dataset.t.toUpperCase();el.innerHTML=t+"<b>.</b>";el.dataset.t=t;glt(el,900);scrEl(el)}),{threshold:.6});
+const io3=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io3.unobserve(x.target);const el=x.target,to=+el.dataset.c;let v=0;const iv=setInterval(()=>{v++;el.textContent=v;if(v>=to)clearInterval(iv)},still?1:90)}),{threshold:.8});
+/* typing */
+const W=["Computer Science Student","Web Developer","Student Innovator","Radio Jockey","Founder & CEO — Nexora"];let wi=0,ci=0,del=0;
+(function t(){const w=W[wi];ci+=del?-1:1;$("#tw").textContent=w.slice(0,ci);let d=del?35:70;if(!del&&ci==w.length){del=1;d=1400}else if(del&&ci==0){del=0;wi=(wi+1)%W.length;d=300}setTimeout(t,d)})();
+const cu=$("#cur");addEventListener("pointermove",e=>{cu.style.left=e.clientX+"px";cu.style.top=e.clientY+"px"},{passive:true});
+/* particles: sparks + big red bokeh, drifting with scroll */
+const cv=$("#fx"),x=cv.getContext("2d");let w,h,P=[],B=[];
+function rs(){w=cv.width=innerWidth;h=cv.height=innerHeight;P=Array.from({length:Math.min(90,w/14|0)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.4,v:Math.random()*.4+.12,a:Math.random()*.7+.3,o:Math.random()*6,z:Math.random()*.5+.1}));B=Array.from({length:Math.min(24,w/50|0)},(_,i)=>({x:Math.random()*w,y:Math.random()*h,r:i<3?Math.random()*40+70:Math.random()*26+8,v:Math.random()*.3+.08,a:i<3?.38:Math.random()*.35+.12,o:Math.random()*6,z:i<3?.35:Math.random()*.4+.05}))}
+rs();addEventListener("resize",rs);
+const Y=(p,m)=>{const s=h+m*2;return(((p.y-scrollY*p.z)%s)+s)%s-m};
+function f(tm){tm*=.0004;x.clearRect(0,0,w,h);
+ B.forEach(p=>{p.y-=p.v;p.x+=Math.sin(tm*2+p.o)*.4;const y=Y(p,130),k=.75+.25*Math.sin(tm*3+p.o),g=x.createRadialGradient(p.x,y,0,p.x,y,p.r);g.addColorStop(0,`rgba(255,40,75,${p.a*k})`);g.addColorStop(.5,`rgba(255,30,68,${p.a*k*.4})`);g.addColorStop(1,"rgba(255,30,68,0)");x.fillStyle=g;x.beginPath();x.arc(p.x,y,p.r,0,6.3);x.fill()});
+ x.shadowColor="#ff1e44";x.shadowBlur=10;
+ P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(tm*3+p.o)*.3;const y=Y(p,10);x.beginPath();x.fillStyle=`rgba(255,70,90,${p.a*(.6+.4*Math.sin(tm*6+p.o))})`;x.arc(p.x,y,p.r,0,6.3);x.fill()});x.shadowBlur=0;
+ requestAnimationFrame(f)}
+requestAnimationFrame(f);0
+</script>
+</body>
+</html>
